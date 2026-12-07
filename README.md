@@ -16,7 +16,7 @@
   <img src="assets/how-it-works.png" alt="Brand material becomes a DESIGN.md backed by evidence; agents load it and build; code and page are checked, in five numbered steps" width="100%"/>
 </p>
 
-Three [Agent Skills](https://agentskills.io) for teams whose coding agents ship generic or off-brand UI. With a prompt or a bare [`DESIGN.md`](https://github.com/google-labs-code/design.md) you can only hope the agent complies; here each setup step ends in a script that refuses a plausible wrong answer. Each skill is [measured](#what-is-measured) with and without it: `design-md-setup` passed 35 of 35 test runs, the same agent without it 24 of 35.
+Three [Agent Skills](https://agentskills.io) for teams whose coding agents ship generic or off-brand UI. With a prompt or a bare [`DESIGN.md`](https://github.com/google-labs-code/design.md), Google Labs' plain-text format for a visual identity, you can only hope the agent complies; here each setup step ends in a script that refuses a plausible wrong answer. Each skill is [measured](#what-is-measured) with and without it: `design-md-setup` passed 35 of 35 test runs, the same agent without it 24 of 35.
 
 ## What you get
 
@@ -42,7 +42,7 @@ this landing page looks AI-generated, fix it
 /follow-design-md add a team settings page
 ```
 
-The first one writes `DESIGN.md` and an evidence ledger, runs its checker, and reports the decisions that are yours. On a small brand fixture the checker printed this, shortened here (your list depends on your sources and differs between runs):
+The first one writes `DESIGN.md` and an evidence ledger, runs its checker, and reports the decisions that are yours. On a small brand fixture the checker printed this, shortened here (your list depends on your sources and differs between runs). `unresolved` means nobody decided, `drift` that sources disagree, `observed` that the site does it and no guide says so:
 
 ```text
 open for the owner (14):
@@ -55,7 +55,7 @@ open for the owner (14):
 
 <p align="center">
   <img src="assets/demo/demo.gif" alt="Terminal session: the agent loads design-md-setup, runs its checker, and reports a blue that differs between brand guide and site" width="720"/>
-  <br/><sub>Illustrative session, compiled from <a href="assets/demo/demo.json">a storyboard</a>; nothing was executed. The prompt, both tool calls, the checker's output and the reply are cut from <a href="assets/demo/real-session.txt">a real run</a>, shortened. The window around them is drawn.</sub>
+  <br/><sub>Illustrative session, compiled from <a href="assets/demo/demo.json">a storyboard</a>; nothing was executed. The prompt, the two tool calls shown, the checker's output and the reply are cut from <a href="assets/demo/real-session.txt">a real run</a>, shortened. The window around them, folder name included, is drawn.</sub>
 </p>
 
 | Other ways to install | Command |
@@ -75,7 +75,7 @@ open for the owner (14):
 
 ## How it works
 
-`design-md-setup` works in six stages, each ending in a script that refuses a wrong result. The steps carry the numbers of the picture at the top. Keep the order: each step reads files an earlier step wrote.
+`design-md-setup` has six stages, grouped here into four steps, each ending in a script that refuses a wrong result; step 5 is the daily work. The steps carry the numbers of the picture at the top. Keep the order: each later step reads files an earlier one wrote.
 
 1. **[Required]** `spec` writes the `DESIGN.md` from what the brand has written down, or checks one you already have: `/design-md-setup spec brand/`. It stops with the open questions, because which source governs and who the product is for are your decisions. Refused: a scale nobody declared, prose that contradicts a token, an audience nobody named.
 2. **[Required]** `tokens` puts the tokens into DTCG 2025.10, and `map` matches design component names to code: `/design-md-setup tokens src/styles/tokens.css`, then `/design-md-setup map src/ui`. Refused: an alias flattened into a copy, an `em` coerced into pixels, an import or a prop that is not in the source.
@@ -87,7 +87,7 @@ One paste-ready goal runs all of it with a gate per step and no git action: [doc
 
 ## Why a DESIGN.md alone is not enough
 
-`DESIGN.md` is Google Labs' plain-text format for a visual identity: tokens in YAML, the reasons in Markdown. It pulls drafts toward the brand: Vercel counted [39 known failures on six pages with its file and 91 without](https://vercel.com/blog/how-our-agents-build-on-brand-pages-with-design-md). The published tests are small, each from one team, and they show what the file alone leaves open:
+A `DESIGN.md` holds design tokens in YAML and the reasons in Markdown. It pulls drafts toward the brand: Vercel counted [39 known failures on six pages with its file and 91 without](https://vercel.com/blog/how-our-agents-build-on-brand-pages-with-design-md). The published tests are small, each from one team, and they show what the file alone leaves open:
 
 | What tests and audits of the format show | What the skills do about it |
 | --- | --- |
@@ -103,7 +103,7 @@ Most public files are a third party's reading of a site ([78.1% of 1,162 registr
 
 Each skill was run against a real agent with and without it. Loading is judged on sealed prompts, written in a separate session and never opened by the one that edits the skill.
 
-| Skill | Passed without the skill | Passed with it | Difference in pass rate | Loaded on sealed prompts it should handle | Loaded on sealed near-misses |
+| Skill | Passed without the skill | Passed with it | Difference in pass rate | Loaded on sealed prompts it should handle | Wrongly loaded on sealed near-misses |
 | --- | --- | --- | --- | --- | --- |
 | `design-md-setup` | 24 of 35 | **35 of 35** | +31 points (95% interval +15 to +48) | 8 of 8 | 0 of 8 |
 | `follow-design-md` | 28 of 35 | **35 of 35** | +20 points (95% interval +6 to +36) | 8 of 8 | 0 of 8 |
@@ -115,10 +115,10 @@ What the numbers do not show:
 
 - Each gain comes from a few cases: in `design-md-setup` from `spec` and `guidance` (0 of 5 without the skill, 5 of 5 with it), in `follow-design-md` from three of seven cases, none of them about reusing components, in `ui-deslop` from two of five.
 - The outcome cases are written alongside the skill and are not sealed. `follow-design-md` first measured no effect in two of three runs; the two cases that carry most of its gain were added the next day.
-- Unnamed, a skill loads less often than the sealed sets suggest: on the repo's own unsealed prompts `design-md-setup` loaded on 51 of 65 and `follow-design-md` on 14 of 18.
-- Single cases move between runs. Without the skill, the check of an existing `DESIGN.md` passed 3, then 2, then 5 of 5 in one night.
-- `review` is measured on finished snapshots, which the model compares by hand as well as the script does. Taking the snapshot in a browser is not measured.
-- One model, small fixtures, five to seven cases per skill. The records keep the runs that do not count: two cut off by a usage limit, two with faulty checks, and an earlier description of `design-md-setup` that loaded on a sealed near-miss.
+- When the prompt does not name it, a skill loads less often than the sealed sets suggest: on the repo's own unsealed prompts `design-md-setup` loaded on 51 of 65 and `follow-design-md` on 14 of 18.
+- Single cases move between runs. With the same cases and checks, the three `follow-design-md` cases that gain passed 1, 3 and 4 of 5 without the skill in one run and 4, 1 and 3 in the next; the total stayed 28 of 35.
+- `review` is measured on finished snapshots, which the model compares by hand just as accurately as the script does. Taking the snapshot in a browser is not measured.
+- Small fixtures, five to seven cases per skill. The records keep the runs that do not count: two cut off by a usage limit, two with faulty checks, and an earlier description of `design-md-setup` that loaded on a sealed near-miss.
 
 ## When to use it
 
@@ -131,7 +131,7 @@ What the numbers do not show:
 
 - The `DESIGN.md` format is alpha, and its specification is ahead of the [0.4.0 CLI](https://github.com/google-labs-code/design.md/releases/tag/0.4.0). Reports name the version a file was checked against.
 - The file name is shared: [Shopify themes](https://shopify.dev/docs/storefronts/themes/agentic-workflows/design-md) use it for free-form notes, [Kiro](https://kiro.dev/docs/specs/) and [OpenSpec](https://github.com/Fission-AI/OpenSpec) for architecture. The skills tell a visual spec from those and leave them alone.
-- The rendered-page check needs a browser the agent can drive, and was tried in headless Chromium only.
+- The rendered-page check was tried in headless Chromium only.
 - This is version 0.1.0, the first release: [CHANGELOG.md](CHANGELOG.md).
 
 ## Repository structure
@@ -147,7 +147,7 @@ skills.sh.json    # groupings for the skills.sh page
 .local/           # gitignored working area
 ```
 
-Agent instructions are in [AGENTS.md](AGENTS.md). `make check` runs the full gate, `make hooks` installs the commit-time layer, and CI runs the gate on every PR. [docs/visuals.md](docs/visuals.md) says how `make visuals` regenerates every image from its source.
+Agent instructions are in [AGENTS.md](AGENTS.md). `make check` runs the full gate, `make hooks` installs the commit-time layer, and CI runs the gate on every PR. [docs/visuals.md](docs/visuals.md) says how `make visuals` regenerates the picture, the demo and the social card from their sources.
 
 ## Contributing and support
 

@@ -1,7 +1,7 @@
 # How the visuals are made
 
-One pipeline makes every visual this repository publishes: the README's
-overview picture, its terminal demo and the social preview card. Each has a
+One pipeline makes every visual this repository publishes except the icon:
+the README's overview picture, its terminal demo and the social preview card. Each has a
 source file beside it, and all share one theme. Numbers stay text in the
 README. Nothing here is a dependency of the skills: the tools are
 authoring-time skills, and the files in `assets/` are what ships.
@@ -34,8 +34,8 @@ compiles the storyboard and renders the GIF, compiles the spec, lints it, and
 exports the picture at twice the drawn size and the card at 1280 px. It needs
 the two skill sets and the binaries `agg` and `rsvg-convert` (`gifsicle` if
 present); it looks for the skills in `$VISUAL_SKILLS_DIR`, in checkouts next
-to this repository, then where skills are installed, and names what is
-missing.
+to this repository, in this repository's own `.claude/skills/`, then where
+skills are installed, and names what is missing.
 
 `make visuals-check` writes nothing and needs none of them. It fails when:
 
@@ -45,8 +45,11 @@ missing.
   an elision hides a different number of lines than it says;
 - the demo's prompt or a tool call adds or moves a word of the real one, or
   its reply holds a phrase the real reply does not;
-- the README's results table or a count in its pitch differs from the latest
-  outcome record in a skill's `evals/evidence.jsonl`;
+- a line of the README's quick-start output block is not in that real output;
+- the two pass counts in a results row of the README, or a count in its
+  pitch, differ from the latest outcome record in a skill's
+  `evals/evidence.jsonl` (the difference, the interval and the loading
+  columns are not checked);
 - the committed cast is not what the storyboard compiles to (checked when
   `cast-storyboard` is installed).
 
@@ -69,7 +72,8 @@ the spinner, the input box):
 
 - the output block from `assets/demo/real-output.txt`, what the skill's checker
   printed, with elisions that count the hidden lines (the README's own output
-  block quotes the same file and marks its one elision by hand);
+  block quotes the same file: it shows three of the 14 entries and counts
+  the other 11 in one hand-written line);
 - the two tool calls from `assets/demo/real-tools.txt`, the run's skill load
   and its checker command, shown with words left out;
 - the prompt and the reply from `assets/demo/real-session.txt`, which holds the
@@ -85,7 +89,7 @@ match.
 ## The picture is compiled
 
 Edit the spec, never the image. `how-it-works.spec.json` is an architecture
-spec: one group, cards, numbered steps. Its numbers are the numbers of the
+spec: one group, cards with no small print, numbered steps. Its numbers are the numbers of the
 step list under "How it works" in the README; change both together. The
 takeaway is its `title`, which the compiler writes into the SVG and does not
 draw; the README's alt text is shorter and written by hand. The social card
@@ -104,8 +108,8 @@ record by hand.
 
 - Text first. Tables, steps and plain numbers before an image; a compiled
   illustration only where one was asked for.
-- The demo proves the first command and sits right after it. It is the one
-  visual that moves.
+- The demo shows the first skill run and follows the quick-start commands. It
+  is the one visual that moves.
 - A source beside every asset. An image with no source fails the check.
 - No hosted widgets, no hotlinked images.
 - One pipeline. README visuals and marketing visuals come from the same

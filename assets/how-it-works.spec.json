@@ -5,28 +5,24 @@
   "groups": [
     {
       "id": "files",
-      "title": "Your design system",
-      "pill": "design-md-setup"
+      "title": "design-md-setup writes"
     }
   ],
   "nodes": [
     {
       "id": "brand",
-      "label": "Brand material",
-      "sub": "book, site, Figma",
+      "label": "Brand book, site, Figma",
       "icon": "folder"
     },
     {
       "id": "ledger",
       "label": "Evidence ledger",
-      "sub": "a source per value",
       "icon": "check",
       "group": "files"
     },
     {
       "id": "design",
       "label": "DESIGN.md",
-      "sub": "tokens, roles, product",
       "icon": "document",
       "group": "files",
       "accent": true
@@ -46,8 +42,7 @@
     {
       "id": "agent",
       "label": "Coding agent",
-      "icon": "code",
-      "sub": "follow-design-md"
+      "icon": "code"
     },
     {
       "id": "ui",

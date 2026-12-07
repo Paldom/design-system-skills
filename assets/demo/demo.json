@@ -1,13 +1,13 @@
 {
   "title": "design-md-setup: brand material to a DESIGN.md, with the open decisions",
-  "cols": 72,
+  "cols": 80,
   "rows": 21,
   "steps": [
     {
       "claude": "~/northwind-app"
     },
     {
-      "prompt": "turn brand/ into a DESIGN.md, tell me anything that needs my decision",
+      "prompt": "turn brand/ and site/ into DESIGN.md, tell me anything that needs my decision",
       "mark": "ask"
     },
     {
