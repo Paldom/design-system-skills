@@ -1,13 +1,7 @@
 {
   "title": "A DESIGN.md changes what an agent builds only when it is written from evidence, loaded, built from, and checked",
-  "subtitle": "design-md-setup writes the files and checks the result; follow-design-md builds by them",
+  "subtitle": "design-md-setup writes and checks; follow-design-md builds",
   "direction": "LR",
-  "groups": [
-    {
-      "id": "files",
-      "title": "design-md-setup writes"
-    }
-  ],
   "nodes": [
     {
       "id": "brand",
@@ -17,27 +11,23 @@
     {
       "id": "ledger",
       "label": "Evidence ledger",
-      "icon": "check",
-      "group": "files"
+      "icon": "check"
     },
     {
       "id": "design",
       "label": "DESIGN.md",
       "icon": "document",
-      "group": "files",
       "accent": true
     },
     {
       "id": "tokens",
       "label": "Tokens + component map",
-      "icon": "table",
-      "group": "files"
+      "icon": "table"
     },
     {
       "id": "pointer",
       "label": "AGENTS.md pointer",
-      "icon": "flow",
-      "group": "files"
+      "icon": "flow"
     },
     {
       "id": "agent",
@@ -87,9 +77,9 @@
     }
   ],
   "steps": {
-    "1": "spec: write from evidence",
+    "1": "spec: write from the evidence",
     "2": "tokens, map: convert tokens, verify components",
-    "3": "guidance: point agents at it",
+    "3": "guidance: make agents load it",
     "4": "lint, review: check code and page",
     "5": "follow-design-md: build by it"
   },

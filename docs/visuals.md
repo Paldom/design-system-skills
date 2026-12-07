@@ -89,7 +89,10 @@ match.
 ## The picture is compiled
 
 Edit the spec, never the image. `how-it-works.spec.json` is an architecture
-spec: one group, cards with no small print, numbered steps. Its numbers are the numbers of the
+spec: seven cards with no small print and no panel, numbered steps. The three
+legend lines in the left column have the same length on purpose: the
+compiler packs the legend row by row, and equal lengths keep its second
+column straight. Its numbers are the numbers of the
 step list under "How it works" in the README; change both together. The
 takeaway is its `title`, which the compiler writes into the SVG and does not
 draw; the README's alt text is shorter and written by hand. The social card
