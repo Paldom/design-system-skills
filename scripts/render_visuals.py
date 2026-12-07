@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Regenerate or check the README visuals from the sources that sit beside them.
+"""Regenerate or check the visuals from the sources that sit beside them.
 
-One pipeline, one theme. The README is text first: a flow line, tables, a Mermaid diagram.
-The one generated image is the demo GIF, compiled from a storyboard that executes nothing.
-The tools that make it are authoring-time skills (terminaltor, diagram-skills), not
-dependencies of this repository: `--check` runs without them and is part of `make check`;
-rendering needs them.
+One pipeline, one theme, for every visual this repository publishes: the README's demo GIF
+(a storyboard that executes nothing), its overview picture and the social preview card (both
+from one JSON spec). Numbers stay text in the README. The tools are authoring-time skills
+(terminaltor, diagram-skills), not dependencies of this repository: `--check` runs without
+them and is part of `make check`; rendering needs them.
 
     render_visuals.py --check     sources exist, the README shows them, the demo is cut from a
                                   real run, the published numbers equal the evidence records
-    render_visuals.py             regenerate the demo and lint the diagram (`make visuals`)
+    render_visuals.py             regenerate every visual (`make visuals`)
     render_visuals.py --self-test
 
 The companion skills are looked for in $VISUAL_SKILLS_DIR (a list, os.pathsep-separated),
@@ -41,6 +41,12 @@ DEMO = {
     "gif": "assets/demo/demo.gif",
     "truth": "assets/demo/real-output.txt",  # what the skill's checker really printed
     "session": "assets/demo/real-session.txt",  # that run's prompt (first line), then its reply
+    "tools": "assets/demo/real-tools.txt",  # that run's tool calls, one per line: Name(args)
+}
+PICTURE = {  # one spec, two renders: the README's overview and the social preview card
+    "spec": "assets/how-it-works.spec.json",
+    "readme": "assets/how-it-works.png",
+    "social": "assets/social-preview.png",
 }
 SKILL_ROOTS = ("../terminaltor/skills", "../diagram-skills/skills", ".claude/skills")
 INSTALLED = ("~/.claude/skills", "~/.agents/skills")
@@ -93,7 +99,7 @@ def quotes_truth(out: list, truth: list[str]) -> str | None:
 
 
 def words(text: str) -> list[str]:
-    return re.findall(r"[\w/]+(?:\.\w+)*", text.casefold())
+    return re.findall(r"\w+(?:\.\w+)*", text.casefold())  # a path or a flag is several words
 
 
 def shortened(short: str, real: str) -> bool:
@@ -142,25 +148,31 @@ def latest_lift(skill_dir: Path) -> dict | None:
 def check() -> list[str]:
     """Every problem found; nothing is written."""
     problems = []
-    problems += [f"{path}: missing" for path in DEMO.values() if not (ROOT / path).is_file()]
+    needed = [*DEMO.values(), *PICTURE.values()]
+    problems += [f"{path}: missing" for path in needed if not (ROOT / path).is_file()]
     if problems:
         return problems
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     shown = {a or b for a, b in IMAGE.findall(re.sub(r"<!--.*?-->", "", readme, flags=re.S))}
     local = {s for s in shown if not s.startswith(("http://", "https://")) and "icon" not in s}
-    made = {DEMO["gif"]}
+    made = {DEMO["gif"], PICTURE["readme"]}
     problems += [
         f"README.md: shows {s}, which has no source in this pipeline" for s in sorted(local - made)
     ]
     problems += [f"README.md: does not show {s}" for s in sorted(made - local)]
     truth = (ROOT / DEMO["truth"]).read_text(encoding="utf-8").splitlines()
     asked, _, reply = (ROOT / DEMO["session"]).read_text(encoding="utf-8").partition("\n")
+    calls = [c.partition("(") for c in (ROOT / DEMO["tools"]).read_text("utf-8").splitlines()]
     board = json.loads((ROOT / DEMO["storyboard"]).read_text(encoding="utf-8"))
     for number, step in enumerate(board.get("steps", []), 1):
         where = f"{DEMO['storyboard']} step {number}"
         if step.get("out"):
             wrong = quotes_truth(step["out"], truth)
             problems += [f"{where}: {wrong}"] if wrong else []
+        if "tool" in step:
+            name, _, args = step["tool"].partition("(")
+            if not any(name == real and shortened(args, rest) for real, _, rest in calls):
+                problems.append(f"{where}: `{step['tool']}` is not a tool call of the real run")
         if "prompt" in step and not shortened(step["prompt"], asked):
             problems.append(f"{where}: the prompt adds or moves words of the real prompt")
         if "say" in step and (invented := said(step["say"], reply)):
@@ -188,21 +200,20 @@ def check() -> list[str]:
 
 
 def render() -> None:
-    """Rebuild the demo from its storyboard and lint the README's diagram. Needs the skills."""
+    """Rebuild every visual from its source. Needs the companion skills and their binaries."""
     tools = {
         "cast-storyboard": skill_script("cast-storyboard", "storyboard_cast.py"),
-        "mermaid lint": skill_script("diagram-review", "mermaid_lint.py"),
-        "agg": shutil.which("agg"),
+        "illustration-draw": skill_script("illustration-draw", "arch_svg.py"),
+        "svg lint": skill_script("diagram-review", "svg_lint.py"),
+        **{b: shutil.which(b) for b in ("agg", "rsvg-convert")},
     }
     missing = [name for name, found in tools.items() if not found]
     if missing:
         raise SystemExit(
             f"error: missing {', '.join(missing)}. Install the skills (`npx skills add"
-            " Paldom/terminaltor`, `npx skills add Paldom/diagram-skills`) and the binary `agg`,"
-            " or point VISUAL_SKILLS_DIR at the skills"
+            " Paldom/terminaltor`, `npx skills add Paldom/diagram-skills`) and the binaries"
+            " `agg` and `rsvg-convert`, or point VISUAL_SKILLS_DIR at the skills"
         )
-    run(sys.executable, tools["mermaid lint"], ROOT / "README.md")  # exits 1 on a lint error
-    print("linted the Mermaid diagram in README.md")
     with tempfile.TemporaryDirectory() as tmp:
         run(
             sys.executable, tools["cast-storyboard"], ROOT / DEMO["storyboard"], ROOT / DEMO["cast"]
@@ -215,6 +226,15 @@ def render() -> None:
         else:
             shutil.copyfile(raw, ROOT / DEMO["gif"])
         print(f"rendered {DEMO['gif']}")
+        draw, spec = tools["illustration-draw"], ROOT / PICTURE["spec"]
+        svg, card = Path(tmp, "picture.svg"), Path(tmp, "card.svg")
+        run(sys.executable, draw, spec, "--out", svg)
+        run(sys.executable, tools["svg lint"], svg, "--diagram")  # exits 1 on a lint error
+        run("rsvg-convert", "-z", 2, svg, "-o", ROOT / PICTURE["readme"])  # twice the drawn size
+        print(f"rendered {PICTURE['readme']}")
+        run(sys.executable, draw, spec, "--canvas", "social", "--out", card)  # the same spec
+        run("rsvg-convert", "-w", 1280, card, "-o", ROOT / PICTURE["social"])
+        print(f"rendered {PICTURE['social']}")
 
 
 def self_test() -> None:
@@ -231,6 +251,11 @@ def self_test() -> None:
     assert shortened("turn brand/ into a **DESIGN.md** for our agents", real)
     assert not shortened("turn brand/ into a great DESIGN.md", real)  # a word added
     assert not shortened("turn a DESIGN.md into brand/", real)  # words moved
+    assert shortened(
+        "check_spec.py --design DESIGN.md)",
+        "python3 -I a/b/check_spec.py --design DESIGN.md --ledger x.json)",
+    )
+    assert not shortened("check_spec.py --fix)", "python3 a/check_spec.py --design DESIGN.md)")
     reply = "## Needs your decision\n1. **The blue is a different shade.** I left `rounded` out."
     assert said("Needs your decision: the blue is a different shade.", reply) is None
     assert said("The blue is fixed. I left rounded out.", reply) == "The blue is fixed"

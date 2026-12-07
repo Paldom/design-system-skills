@@ -30,16 +30,16 @@ test:
 	python3 scripts/test_validate_skills.py
 	python3 scripts/test_live_evals.py
 
-## visuals-check: the README visuals still match their sources and the evidence records
+## visuals-check: the visuals still match their sources and the evidence records
 #  Stdlib only: the demo is cut from a real run, the results table and the pitch equal the
 #  latest outcome records. Recompiles the storyboard too when cast-storyboard is installed.
 visuals-check:
 	python3 scripts/render_visuals.py --self-test
 	python3 scripts/render_visuals.py --check
 
-## visuals: regenerate the README demo from its storyboard and lint the README's diagram
+## visuals: regenerate the README demo, the overview picture and the social preview card
 #  Authoring-time, like `live`: needs the terminaltor and diagram-skills skills plus
-#  `agg`. One theme; docs/visuals.md has the detail.
+#  `agg` and `rsvg-convert`. One pipeline, one theme; docs/visuals.md has the detail.
 visuals:
 	python3 scripts/render_visuals.py
 

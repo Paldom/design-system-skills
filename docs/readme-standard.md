@@ -23,10 +23,10 @@ badges           — three at most: CI, license, skills.sh
 ## Contributing · Support · License
 ```
 
-The whole may lead under the badges as one line of text (input → project → outcome),
-with the demo inside Quick start, right after the first command it proves: a reader
-places a part only after seeing the whole, and proof still comes before prose. Depth
-belongs in `docs/`, not inline. Ecosystem diagrams, repo trees and validation
+An overview of the whole may lead under the badges (a picture, or one line of text:
+input → project → outcome), with the demo inside Quick start, right after the first
+command it proves: a reader places a part only after seeing the whole, and proof still
+comes before prose. Depth belongs in `docs/`, not inline. Ecosystem diagrams, repo trees and validation
 internals sit below usage, never above it.
 
 ## Rules

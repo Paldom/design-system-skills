@@ -7,6 +7,13 @@ versioning: [SemVer](https://semver.org) on the plugin manifest
 
 ## [Unreleased]
 
+### Changed
+- README shortened by about a quarter: the stage table is folded into the five steps, the
+  measurement notes are six short bullets, and the overview picture leads the page again.
+- The demo's two tool lines are now checked against the real run as well
+  (`assets/demo/real-tools.txt`), and `make visuals` also renders `assets/social-preview.png`
+  from the picture's spec.
+
 ## [0.1.0] - 2026-12-07
 
 First release: three skills, each measured against a real agent with and without the skill.

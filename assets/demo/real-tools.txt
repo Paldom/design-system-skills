@@ -1,0 +1,2 @@
+Skill(design-md-setup)
+Bash(python3 -I .claude/skills/design-md-setup/scripts/check_spec.py --design DESIGN.md --ledger design-system/evidence.json)

@@ -1,0 +1,102 @@
+{
+  "title": "A DESIGN.md changes what an agent builds only when it is written from evidence, loaded, built from, and checked",
+  "subtitle": "design-md-setup writes the files and checks the result; follow-design-md builds by them",
+  "direction": "LR",
+  "groups": [
+    {
+      "id": "files",
+      "title": "Your design system",
+      "pill": "design-md-setup"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "brand",
+      "label": "Brand material",
+      "sub": "book, site, Figma",
+      "icon": "folder"
+    },
+    {
+      "id": "ledger",
+      "label": "Evidence ledger",
+      "sub": "a source per value",
+      "icon": "check",
+      "group": "files"
+    },
+    {
+      "id": "design",
+      "label": "DESIGN.md",
+      "sub": "tokens, roles, product",
+      "icon": "document",
+      "group": "files",
+      "accent": true
+    },
+    {
+      "id": "tokens",
+      "label": "Tokens + component map",
+      "icon": "table",
+      "group": "files"
+    },
+    {
+      "id": "pointer",
+      "label": "AGENTS.md pointer",
+      "icon": "flow",
+      "group": "files"
+    },
+    {
+      "id": "agent",
+      "label": "Coding agent",
+      "icon": "code",
+      "sub": "follow-design-md"
+    },
+    {
+      "id": "ui",
+      "label": "UI code + rendered page",
+      "icon": "monitor"
+    }
+  ],
+  "edges": [
+    {
+      "from": "brand",
+      "to": "design",
+      "step": 1
+    },
+    {
+      "from": "ledger",
+      "to": "design",
+      "dashed": true
+    },
+    {
+      "from": "design",
+      "to": "tokens",
+      "step": 2
+    },
+    {
+      "from": "design",
+      "to": "pointer",
+      "step": 3
+    },
+    {
+      "from": "pointer",
+      "to": "agent"
+    },
+    {
+      "from": "tokens",
+      "to": "ui",
+      "step": 4
+    },
+    {
+      "from": "agent",
+      "to": "ui",
+      "step": 5
+    }
+  ],
+  "steps": {
+    "1": "spec: write from evidence",
+    "2": "tokens, map: convert tokens, verify components",
+    "3": "guidance: point agents at it",
+    "4": "lint, review: check code and page",
+    "5": "follow-design-md: build by it"
+  },
+  "dashed_means": "evidence for"
+}
