@@ -1,0 +1,17 @@
+open for the owner (14):
+  product.purpose [unresolved]
+  product.users [unresolved]
+  product.platform [unresolved]
+  product.material [unresolved]
+  colors.primary [drift] #0B5FFF | #0A58E6
+  rounded [unresolved]
+  spacing [unresolved]
+  components [unresolved]
+  elevation [unresolved]
+  site.rounded [observed] 8px
+  site.button-padding [observed] 12px 20px
+  site.button-text [observed] #FFFFFF
+  site.card-padding [observed] 24px
+  site.card-border [observed] #0F172A
+0 error(s), 0 warning(s); 14 token(s), 24 rule(s)
+DESIGN.md is 3.6 KiB, roughly 917 tokens of context each time an agent loads it

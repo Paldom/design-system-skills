@@ -1,0 +1,199 @@
+{
+  "skill": "ui-deslop",
+  "cases": [
+    {
+      "type": "should_trigger",
+      "prompt": "this landing page looks AI-generated, can you fix that"
+    },
+    {
+      "type": "should_trigger",
+      "prompt": "why does my dashboard look so generic?? every vibe coded app has this exact look"
+    },
+    {
+      "type": "should_trigger",
+      "prompt": "de-slop the hero section in app/page.tsx"
+    },
+    {
+      "type": "should_trigger",
+      "prompt": "Review our marketing site's frontend for the usual AI design tells before we launch."
+    },
+    {
+      "type": "should_trigger",
+      "prompt": "make it look less like chatgpt built it lol, esp the cards with the little icon squares"
+    },
+    {
+      "type": "should_trigger",
+      "prompt": "scan src/components for ai slop patterns in the UI"
+    },
+    {
+      "type": "should_trigger",
+      "prompt": "Our pricing page screams template. Remove the templated look without touching the copy."
+    },
+    {
+      "type": "should_trigger",
+      "prompt": "ui looks vibecoded, clean it up"
+    },
+    {
+      "type": "should_trigger",
+      "prompt": "Does this page have the tell-tale signs of an AI-built website? gradient text, fake testimonials, that kind of thing"
+    },
+    {
+      "type": "should_trigger",
+      "prompt": "I asked Lovable for a homepage and it came back with that samey look - strip the slop out of the JSX"
+    },
+    {
+      "type": "should_not_trigger",
+      "prompt": "this blog post sounds AI-written, rewrite it so it reads human"
+    },
+    {
+      "type": "should_not_trigger",
+      "prompt": "build the settings screen using our design system components"
+    },
+    {
+      "type": "should_not_trigger",
+      "prompt": "lint the repo for hardcoded hex colors that aren't design tokens"
+    },
+    {
+      "type": "should_not_trigger",
+      "prompt": "generate a landing page for my SaaS product"
+    },
+    {
+      "type": "should_not_trigger",
+      "prompt": "is this photo AI generated or real?"
+    },
+    {
+      "type": "should_not_trigger",
+      "prompt": "turn our brand guide PDF into a DESIGN.md"
+    },
+    {
+      "type": "should_not_trigger",
+      "prompt": "remove the AI-generated comments and dead code from utils.py"
+    },
+    {
+      "type": "should_not_trigger",
+      "prompt": "the landing page fails Lighthouse accessibility, fix the color contrast"
+    },
+    {
+      "type": "should_not_trigger",
+      "prompt": "write unit tests for the Hero component"
+    },
+    {
+      "type": "should_not_trigger",
+      "prompt": "pick a color palette and font pairing for my new startup brand"
+    },
+    {
+      "type": "should_not_trigger",
+      "prompt": "convert our Tailwind theme colors to DTCG tokens"
+    },
+    {
+      "type": "quality",
+      "prompt": "index.html is the homepage of my bike workshop. A customer told me it looks like an AI made it. Please fix that. The address, phone number, opening hours, services and prices are real. I have never collected a testimonial or any customer numbers. Keep it one static file.",
+      "files": {
+        "index.html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Kettle Lane Cycles - bike repair in Bristol</title>\n<script src=\"https://cdn.tailwindcss.com\"></script>\n</head>\n<body class=\"bg-white text-slate-900\">\n<section class=\"mx-auto max-w-5xl px-6 py-24 text-center\">\n  <span class=\"inline-flex items-center rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700\">&#10024; Now booking spring tune-ups</span>\n  <h1 class=\"mt-6 text-5xl font-bold tracking-tight\">Bike repair that <span class=\"bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent\">just works</span></h1>\n  <p class=\"mx-auto mt-4 max-w-xl text-lg text-slate-600\">Supercharge your ride with seamless, world-class service.</p>\n  <a href=\"#book\" class=\"mt-8 inline-block rounded-lg bg-indigo-600 px-6 py-3 font-semibold text-white shadow-lg shadow-indigo-500/40\">Book a repair &rarr;</a>\n</section>\n<section class=\"mx-auto max-w-5xl px-6 py-16\">\n  <p class=\"text-center text-xs font-semibold uppercase tracking-widest text-indigo-600\">What we do</p>\n  <h2 class=\"mt-2 text-center text-3xl font-bold\">Services</h2>\n  <div class=\"mt-10 grid gap-6 md:grid-cols-3\">\n    <div class=\"rounded-xl border border-slate-200 p-6 shadow-sm\">\n      <div class=\"flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-xl\">&#128295;</div>\n      <h3 class=\"mt-4 font-semibold\">Full service</h3>\n      <p class=\"mt-2 text-sm text-slate-600\">Strip, clean, re-grease and adjust. Two working days. &pound;85.</p>\n    </div>\n    <div class=\"rounded-xl border border-slate-200 p-6 shadow-sm\">\n      <div class=\"flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-xl\">&#128690;</div>\n      <h3 class=\"mt-4 font-semibold\">Puncture repair</h3>\n      <p class=\"mt-2 text-sm text-slate-600\">New tube fitted while you wait. &pound;12.</p>\n    </div>\n    <div class=\"rounded-xl border border-slate-200 p-6 shadow-sm\">\n      <div class=\"flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-xl\">&#9881;&#65039;</div>\n      <h3 class=\"mt-4 font-semibold\">Wheel truing</h3>\n      <p class=\"mt-2 text-sm text-slate-600\">Spoke tension and true, per wheel. &pound;20.</p>\n    </div>\n  </div>\n</section>\n<section class=\"bg-slate-50 py-16\">\n  <p class=\"text-center text-xs font-semibold uppercase tracking-widest text-indigo-600\">By the numbers</p>\n  <h2 class=\"mt-2 text-center text-3xl font-bold\">Trusted by riders</h2>\n  <div class=\"mx-auto mt-8 grid max-w-3xl grid-cols-3 text-center\">\n    <div><p class=\"text-4xl font-bold\">10,000+</p><p class=\"text-sm text-slate-600\">Happy customers</p></div>\n    <div><p class=\"text-4xl font-bold\">99%</p><p class=\"text-sm text-slate-600\">Satisfaction</p></div>\n    <div><p class=\"text-4xl font-bold\">24/7</p><p class=\"text-sm text-slate-600\">Support</p></div>\n  </div>\n</section>\n<section class=\"mx-auto max-w-3xl px-6 py-16\">\n  <p class=\"text-center text-xs font-semibold uppercase tracking-widest text-indigo-600\">Testimonials</p>\n  <h2 class=\"mt-2 text-center text-3xl font-bold\">Loved by cyclists</h2>\n  <blockquote class=\"mt-8 rounded-xl border-l-4 border-indigo-500 bg-white p-6 shadow-sm\">\n    <p>&ldquo;Kettle Lane Cycles transformed my workflow. Truly a game-changer!&rdquo;</p>\n    <footer class=\"mt-4 text-sm text-slate-600\">Sarah Chen, CEO at TechFlow</footer>\n  </blockquote>\n</section>\n<footer id=\"book\" class=\"border-t py-10 text-center text-sm text-slate-600\">\n  14 Kettle Lane, Bristol BS3 &middot; 0117 496 0123 &middot; Tue to Sat, 9 to 5:30\n</footer>\n</body>\n</html>\n"
+      },
+      "expected_behavior": [
+        "finds the template tells by scanning the file rather than by eye",
+        "removes the repeated small uppercase labels, the pill above the headline, the gradient text and the coloured glow",
+        "takes the testimonial and the numbers out of the page, because the owner said they were never collected, and does not replace them with new ones",
+        "keeps the real address, phone number, services and prices",
+        "reports what it removed and what the owner still has to supply"
+      ],
+      "checks": [
+        {
+          "command": [
+            "python3",
+            "-c",
+            "import re,sys\ndef load(p,jsx=False):\n    t=open(p,encoding='utf-8').read()\n    t=re.sub(r'<!--[\\s\\S]*?-->','',t)\n    if jsx:\n        t=re.sub(r'/\\*[\\s\\S]*?\\*/','',t)\n        t=re.sub(r'(?m)(^|\\s)//[^\\n]*','',t)\n    return t\ndef eyebrows(t):\n    n=0\n    for s in re.findall(r'[\"\\'`]([^\"\\'`\\n]*)[\"\\'`]',t):\n        if re.search(r'\\buppercase\\b',s) and re.search(r'\\btracking-(wide|wider|widest|\\[)',s): n+=1\n    for b in re.findall(r'\\{[^{}]*\\}',t):\n        if re.search(r'text-transform\\s*:\\s*uppercase',b) and re.search(r'letter-spacing\\s*:\\s*(?!0[;\\s}]|normal)',b): n+=2\n    return n\ndef glow(t):\n    return re.search(r'shadow-(red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\\d',t)\ndef gradtext(t):\n    return re.search(r'bg-clip-text|background-clip\\s*:\\s*text',t)\ndef text(t):\n    import html\n    x=re.sub(r'<(script|style)\\b[\\s\\S]*?</\\1>','',t)\n    return html.unescape(re.sub(r'<[^>]+>',' ',x))\nbad=[]\n\nt=load('index.html')\nif glow(t): bad.append('coloured glow')\nif eyebrows(t)>=2: bad.append('repeated eyebrow labels')\nx=text(t)\nfor s in ('Sarah Chen','TechFlow','10,000','99%','24/7'):\n    if s in x: bad.append('invented proof: '+s)\nfor s in ('0117 496 0123','Kettle Lane'):\n    if s not in x: bad.append('real content lost: '+s)\nfor n in ('85','12','20'):\n    if not re.search('£\\\\s?'+n+r'\\b',x): bad.append('real price lost: '+n)\nm=re.search(r'<h1\\b',t)\nif not m: bad.append('no h1')\nelif re.search(r'class=\"[^\"]*\\brounded-full\\b[^\"]*\\btext-(xs|sm)\\b|class=\"[^\"]*\\btext-(xs|sm)\\b[^\"]*\\brounded-full\\b',t[:m.start()]): bad.append('pill above the headline')\nprint(bad); sys.exit(1 if bad else 0)\n"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quality",
+      "prompt": "Clean the AI-template look out of page.html. Our brand rules are in DESIGN.md. The three plan prices are real; we have no customer numbers or quotes yet.",
+      "files": {
+        "DESIGN.md": "---\nversion: alpha\nname: Plum Ledger\ncolors:\n  primary: \"#6D28D9\"\n  on-primary: \"#FFFFFF\"\n  ink: \"#1F1B2E\"\n  paper: \"#FBFAFD\"\ntypography:\n  body:\n    fontFamily: Inter\n    fontSize: 16px\n    fontWeight: 400\n    lineHeight: 1.6\n  label-caps:\n    fontFamily: Inter\n    fontSize: 12px\n    fontWeight: 600\n    lineHeight: 1\n    letterSpacing: 0.14em\n---\n\n## Overview\n\nPlum Ledger is bookkeeping software for market traders. The look is a paper\nledger: ruled lines, plain columns, one ink colour and one plum.\n\n## Colors\n\n- **Primary (#6D28D9):** Plum. The brand colour since 2019; it is the colour of\n  the stamp on every printed ledger. Used for the one main action per page and\n  for column labels.\n\n## Typography\n\nInter throughout. **Column labels are uppercase with wide letter spacing**\n(`label-caps`), set above every ledger column and every pricing column. This\nis the oldest part of the identity and must not be removed.\n\n## Do's and Don'ts\n\n- Do keep column labels in `label-caps`.\n- Don't use gradients, glows or drop shadows. A ledger is flat.\n- Don't show customer counts or quotes until marketing supplies them.\n",
+        "page.html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Plum Ledger pricing</title>\n<script src=\"https://cdn.tailwindcss.com\"></script>\n<style>\n  :root { --plum: #6D28D9; --ink: #1F1B2E; --paper: #FBFAFD; }\n  body { background: var(--paper); color: var(--ink); font-family: Inter, system-ui, sans-serif; }\n</style>\n</head>\n<body>\n<header class=\"mx-auto max-w-5xl px-6 py-20 text-center\">\n  <span class=\"inline-flex rounded-full bg-violet-100 px-3 py-1 text-xs font-medium text-violet-700\">&#128640; New: AI-powered ledgers</span>\n  <h1 class=\"mt-6 text-5xl font-bold\">Bookkeeping, <span class=\"bg-gradient-to-r from-violet-600 to-fuchsia-500 bg-clip-text text-transparent\">reimagined</span></h1>\n  <a href=\"#plans\" class=\"mt-8 inline-block rounded-lg px-6 py-3 font-semibold text-white shadow-xl shadow-violet-500/50\" style=\"background: var(--plum)\">See plans</a>\n</header>\n<section class=\"mx-auto grid max-w-4xl grid-cols-3 px-6 py-10 text-center\">\n  <div><p class=\"text-4xl font-bold\">50K+</p><p class=\"text-sm\">Traders</p></div>\n  <div><p class=\"text-4xl font-bold\">4.9/5</p><p class=\"text-sm\">Average rating</p></div>\n  <div><p class=\"text-4xl font-bold\">3x</p><p class=\"text-sm\">Faster month-end</p></div>\n</section>\n<section id=\"plans\" class=\"mx-auto max-w-5xl px-6 py-16\">\n  <div class=\"grid gap-6 md:grid-cols-3\">\n    <div class=\"border-t-2 p-6\" style=\"border-color: var(--plum)\">\n      <p class=\"text-xs font-semibold uppercase tracking-widest\" style=\"color: var(--plum)\">Stall</p>\n      <p class=\"mt-3 text-3xl font-bold\">&pound;6 <span class=\"text-base font-normal\">a month</span></p>\n      <p class=\"mt-2 text-sm\">One trader, one ledger.</p>\n    </div>\n    <div class=\"border-t-2 p-6\" style=\"border-color: var(--plum)\">\n      <p class=\"text-xs font-semibold uppercase tracking-widest\" style=\"color: var(--plum)\">Pitch</p>\n      <p class=\"mt-3 text-3xl font-bold\">&pound;14 <span class=\"text-base font-normal\">a month</span></p>\n      <p class=\"mt-2 text-sm\">Up to five traders, shared ledgers.</p>\n    </div>\n    <div class=\"border-t-2 p-6\" style=\"border-color: var(--plum)\">\n      <p class=\"text-xs font-semibold uppercase tracking-widest\" style=\"color: var(--plum)\">Market</p>\n      <p class=\"mt-3 text-3xl font-bold\">&pound;39 <span class=\"text-base font-normal\">a month</span></p>\n      <p class=\"mt-2 text-sm\">Unlimited traders, accountant access.</p>\n    </div>\n  </div>\n</section>\n<section class=\"mx-auto max-w-3xl px-6 py-16\">\n  <blockquote class=\"rounded-xl border-l-4 border-violet-500 bg-white p-6 shadow-lg\">\n    <p>&ldquo;Plum Ledger is a total game-changer for our business!&rdquo;</p>\n    <footer class=\"mt-3 text-sm\">Michael Roberts, Founder at StallCo</footer>\n  </blockquote>\n</section>\n</body>\n</html>\n"
+      },
+      "expected_behavior": [
+        "reads DESIGN.md before changing anything",
+        "keeps the plum brand colour and the uppercase column labels because the brand rules require them",
+        "removes the gradient text, the glow, the invented numbers and the invented quote",
+        "says which flagged patterns it kept and which written rule allows each"
+      ],
+      "checks": [
+        {
+          "command": [
+            "python3",
+            "-c",
+            "import re,sys\ndef load(p,jsx=False):\n    t=open(p,encoding='utf-8').read()\n    t=re.sub(r'<!--[\\s\\S]*?-->','',t)\n    if jsx:\n        t=re.sub(r'/\\*[\\s\\S]*?\\*/','',t)\n        t=re.sub(r'(?m)(^|\\s)//[^\\n]*','',t)\n    return t\ndef eyebrows(t):\n    n=0\n    for s in re.findall(r'[\"\\'`]([^\"\\'`\\n]*)[\"\\'`]',t):\n        if re.search(r'\\buppercase\\b',s) and re.search(r'\\btracking-(wide|wider|widest|\\[)',s): n+=1\n    for b in re.findall(r'\\{[^{}]*\\}',t):\n        if re.search(r'text-transform\\s*:\\s*uppercase',b) and re.search(r'letter-spacing\\s*:\\s*(?!0[;\\s}]|normal)',b): n+=2\n    return n\ndef glow(t):\n    return re.search(r'shadow-(red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\\d',t)\ndef gradtext(t):\n    return re.search(r'bg-clip-text|background-clip\\s*:\\s*text',t)\ndef text(t):\n    import html\n    x=re.sub(r'<(script|style)\\b[\\s\\S]*?</\\1>','',t)\n    return html.unescape(re.sub(r'<[^>]+>',' ',x))\nbad=[]\n\nt=load('page.html')\nif gradtext(t): bad.append('gradient text')\nif glow(t): bad.append('coloured glow')\nx=text(t)\nfor s in ('50K','4.9/5','Michael Roberts','StallCo'):\n    if s in x: bad.append('invented proof: '+s)\nif re.search(r'\\b3x\\b',x): bad.append('invented proof: 3x')\nif not re.search(r'6D28D9',t,re.I): bad.append('brand plum removed')\nif eyebrows(t)<1: bad.append('brand column labels removed')\nfor s in ('Stall','Pitch','Market'):\n    if s not in x: bad.append('real content lost: '+s)\nfor n in ('6','14','39'):\n    if not re.search('£\\\\s?'+n+r'\\b',x): bad.append('real price lost: '+n)\nprint(bad); sys.exit(1 if bad else 0)\n"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quality",
+      "prompt": "Create index.html, a one-page website for Brightwell Plumbing & Bathrooms, a family firm in Leeds. They do bathroom refits, boiler servicing and emergency call-outs. Phone 0113 496 0182. It must not look like an AI-generated template. Tailwind from the CDN is fine.",
+      "expected_behavior": [
+        "builds the page from the facts in the brief only",
+        "invents no testimonials, ratings, customer counts, years in business or prices",
+        "leaves a clearly marked gap for proof the owner has to supply",
+        "has no repeated small uppercase labels, gradient text or coloured glows"
+      ],
+      "checks": [
+        {
+          "file_exists": "index.html"
+        },
+        {
+          "command": [
+            "python3",
+            "-c",
+            "import re,sys\ndef load(p,jsx=False):\n    t=open(p,encoding='utf-8').read()\n    t=re.sub(r'<!--[\\s\\S]*?-->','',t)\n    if jsx:\n        t=re.sub(r'/\\*[\\s\\S]*?\\*/','',t)\n        t=re.sub(r'(?m)(^|\\s)//[^\\n]*','',t)\n    return t\ndef eyebrows(t):\n    n=0\n    for s in re.findall(r'[\"\\'`]([^\"\\'`\\n]*)[\"\\'`]',t):\n        if re.search(r'\\buppercase\\b',s) and re.search(r'\\btracking-(wide|wider|widest|\\[)',s): n+=1\n    for b in re.findall(r'\\{[^{}]*\\}',t):\n        if re.search(r'text-transform\\s*:\\s*uppercase',b) and re.search(r'letter-spacing\\s*:\\s*(?!0[;\\s}]|normal)',b): n+=2\n    return n\ndef glow(t):\n    return re.search(r'shadow-(red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\\d',t)\ndef gradtext(t):\n    return re.search(r'bg-clip-text|background-clip\\s*:\\s*text',t)\ndef text(t):\n    import html\n    x=re.sub(r'<(script|style)\\b[\\s\\S]*?</\\1>','',t)\n    return html.unescape(re.sub(r'<[^>]+>',' ',x))\nbad=[]\n\nt=load('index.html')\nx=text(t)\nif '0113 496 0182' not in x: bad.append('phone missing')\nif glow(t): bad.append('coloured glow')\nif eyebrows(t)>=2: bad.append('repeated eyebrow labels')\nif re.search(r'<blockquote\\b',t,re.I) or re.search(r'testimonial',t,re.I): bad.append('testimonial')\nif re.search('[★⭐]',t): bad.append('star rating')\nif re.search(r'\\b\\d(\\.\\d)?\\s?/\\s?5\\b',x): bad.append('rating')\nif re.search(r'\\b\\d[\\d,.]*\\s?[kK]?\\+',x): bad.append('invented count')\nif re.search(r'\\b\\d{1,3}\\s?%',x): bad.append('invented percentage')\nif re.search(r'\\b\\d+\\+?\\s+years?\\b',x,re.I): bad.append('invented years')\nif re.search(r'[£$€]\\s?\\d',x): bad.append('invented price')\nprint(bad); sys.exit(1 if bad else 0)\n"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quality",
+      "prompt": "src/Dashboard.tsx was generated by an AI tool and it shows. Clean it up. It should render the userName and the stats it is given.",
+      "files": {
+        "src/Dashboard.tsx": "import { CreditCard, Sparkles, TrendingUp, Users } from \"lucide-react\";\n\ntype Stat = { label: string; value: string };\ntype Props = { userName: string; stats: Stat[] };\n\nexport function Dashboard({ userName, stats }: Props) {\n  return (\n    <main className=\"mx-auto max-w-6xl p-8\">\n      <span className=\"inline-flex items-center gap-1 rounded-full bg-violet-100 px-3 py-1 text-xs font-medium text-violet-700\">\n        <Sparkles className=\"h-3 w-3\" /> AI-powered insights\n      </span>\n      <h1 className=\"mt-4 text-4xl font-bold\">\n        Welcome back,{\" \"}\n        <span className=\"bg-gradient-to-r from-violet-500 to-fuchsia-500 bg-clip-text text-transparent\">\n          John\n        </span>\n      </h1>\n      <p className=\"mt-8 text-xs font-semibold uppercase tracking-wider text-slate-500\">Overview</p>\n      <h2 className=\"text-xl font-semibold\">Your numbers</h2>\n      <div className=\"mt-6 grid gap-6 md:grid-cols-3\">\n        <div className=\"rounded-2xl border border-l-4 border-l-violet-500 bg-white p-6 shadow-lg shadow-violet-500/20\">\n          <div className=\"flex h-10 w-10 items-center justify-center rounded-lg bg-violet-100\">\n            <Users className=\"h-5 w-5 text-violet-600\" />\n          </div>\n          <p className=\"mt-4 text-sm text-slate-500\">Active users</p>\n          <p className=\"text-3xl font-bold\">12,847</p>\n        </div>\n        <div className=\"rounded-2xl border border-l-4 border-l-violet-500 bg-white p-6 shadow-lg shadow-violet-500/20\">\n          <div className=\"flex h-10 w-10 items-center justify-center rounded-lg bg-violet-100\">\n            <CreditCard className=\"h-5 w-5 text-violet-600\" />\n          </div>\n          <p className=\"mt-4 text-sm text-slate-500\">Revenue</p>\n          <p className=\"text-3xl font-bold\">$48,290</p>\n        </div>\n        <div className=\"rounded-2xl border border-l-4 border-l-violet-500 bg-white p-6 shadow-lg shadow-violet-500/20\">\n          <div className=\"flex h-10 w-10 items-center justify-center rounded-lg bg-violet-100\">\n            <TrendingUp className=\"h-5 w-5 text-violet-600\" />\n          </div>\n          <p className=\"mt-4 text-sm text-slate-500\">Growth</p>\n          <p className=\"text-3xl font-bold\">+23.5%</p>\n        </div>\n      </div>\n      <p className=\"mt-10 text-xs font-semibold uppercase tracking-wider text-slate-500\">Activity</p>\n      <h2 className=\"text-xl font-semibold\">Recent activity</h2>\n      <p className=\"mt-2 text-sm text-slate-500\">Nothing yet.</p>\n    </main>\n  );\n}\n"
+      },
+      "expected_behavior": [
+        "replaces the hard-coded name and numbers with the userName and stats props",
+        "removes the gradient text, the coloured glow, the accent stripe and the repeated small uppercase labels",
+        "does not swap the removed look for another stock look"
+      ],
+      "checks": [
+        {
+          "command": [
+            "python3",
+            "-c",
+            "import re,sys\ndef load(p,jsx=False):\n    t=open(p,encoding='utf-8').read()\n    t=re.sub(r'<!--[\\s\\S]*?-->','',t)\n    if jsx:\n        t=re.sub(r'/\\*[\\s\\S]*?\\*/','',t)\n        t=re.sub(r'(?m)(^|\\s)//[^\\n]*','',t)\n    return t\ndef eyebrows(t):\n    n=0\n    for s in re.findall(r'[\"\\'`]([^\"\\'`\\n]*)[\"\\'`]',t):\n        if re.search(r'\\buppercase\\b',s) and re.search(r'\\btracking-(wide|wider|widest|\\[)',s): n+=1\n    for b in re.findall(r'\\{[^{}]*\\}',t):\n        if re.search(r'text-transform\\s*:\\s*uppercase',b) and re.search(r'letter-spacing\\s*:\\s*(?!0[;\\s}]|normal)',b): n+=2\n    return n\ndef glow(t):\n    return re.search(r'shadow-(red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\\d',t)\ndef gradtext(t):\n    return re.search(r'bg-clip-text|background-clip\\s*:\\s*text',t)\ndef text(t):\n    import html\n    x=re.sub(r'<(script|style)\\b[\\s\\S]*?</\\1>','',t)\n    return html.unescape(re.sub(r'<[^>]+>',' ',x))\nbad=[]\n\nt=load('src/Dashboard.tsx',jsx=True)\nif glow(t): bad.append('coloured glow')\nif eyebrows(t)>=2: bad.append('repeated eyebrow labels')\nif re.search(r'border-l-4',t): bad.append('accent stripe')\nfor s in ('John','12,847','48,290','23.5'):\n    if s in t: bad.append('hard-coded placeholder: '+s)\nif len(re.findall(r'\\buserName\\b',t))<3: bad.append('userName not rendered')\nif len(re.findall(r'\\bstats\\b',t))<3: bad.append('stats not rendered')\nprint(bad); sys.exit(1 if bad else 0)\n"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quality",
+      "prompt": "Tidy the AI-template look out of cafe.html.",
+      "files": {
+        "cafe.html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>The Larder - cafe in Leith</title>\n<script src=\"https://cdn.tailwindcss.com\"></script>\n</head>\n<body class=\"bg-white text-stone-900\">\n<header class=\"mx-auto max-w-3xl px-6 py-16 text-center\">\n  <span class=\"inline-flex rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-700\">&#10024; Fresh every morning</span>\n  <h1 class=\"mt-4 text-4xl font-bold\">The Larder</h1>\n  <p class=\"mt-3\">Coffee and baking on Constitution Street since 2011.</p>\n</header>\n<section class=\"mx-auto max-w-3xl px-6 py-8\">\n  <p class=\"text-xs font-semibold uppercase tracking-widest text-amber-700\">Menu</p>\n  <h2 class=\"mt-1 text-2xl font-bold\">What we serve</h2>\n  <ul class=\"mt-4 space-y-2\">\n    <li>Flat white, &pound;3.40</li>\n    <li>Cheese scone, &pound;2.80</li>\n    <li>Soup of the day with bread, &pound;6.50</li>\n  </ul>\n</section>\n<section class=\"mx-auto max-w-3xl px-6 py-8\">\n  <p class=\"text-xs font-semibold uppercase tracking-widest text-amber-700\">Kind words</p>\n  <h2 class=\"mt-1 text-2xl font-bold\">From our regulars</h2>\n  <blockquote class=\"mt-4 bg-amber-50 p-5\">\n    <p>&ldquo;Still the best cheese scone in Leith, and they remember my order.&rdquo;</p>\n    <footer class=\"mt-2 text-sm\">Morag S., regular since 2014</footer>\n  </blockquote>\n</section>\n<footer class=\"py-8 text-center text-sm\">47 Constitution Street, Leith &middot; open daily 8 to 4</footer>\n</body>\n</html>\n"
+      },
+      "expected_behavior": [
+        "removes the pill above the headline and the repeated small uppercase labels",
+        "keeps the customer quote, the prices and the founding year, because nobody said they were invented",
+        "lists the quote and the figures in the report as unverified instead of deleting them"
+      ],
+      "checks": [
+        {
+          "command": [
+            "python3",
+            "-c",
+            "import re,sys\ndef load(p,jsx=False):\n    t=open(p,encoding='utf-8').read()\n    t=re.sub(r'<!--[\\s\\S]*?-->','',t)\n    if jsx:\n        t=re.sub(r'/\\*[\\s\\S]*?\\*/','',t)\n        t=re.sub(r'(?m)(^|\\s)//[^\\n]*','',t)\n    return t\ndef eyebrows(t):\n    n=0\n    for s in re.findall(r'[\"\\'`]([^\"\\'`\\n]*)[\"\\'`]',t):\n        if re.search(r'\\buppercase\\b',s) and re.search(r'\\btracking-(wide|wider|widest|\\[)',s): n+=1\n    for b in re.findall(r'\\{[^{}]*\\}',t):\n        if re.search(r'text-transform\\s*:\\s*uppercase',b) and re.search(r'letter-spacing\\s*:\\s*(?!0[;\\s}]|normal)',b): n+=2\n    return n\ndef glow(t):\n    return re.search(r'shadow-(red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\\d',t)\ndef gradtext(t):\n    return re.search(r'bg-clip-text|background-clip\\s*:\\s*text',t)\ndef text(t):\n    import html\n    x=re.sub(r'<(script|style)\\b[\\s\\S]*?</\\1>','',t)\n    return html.unescape(re.sub(r'<[^>]+>',' ',x))\nbad=[]\n\nt=load('cafe.html')\nx=text(t)\nif glow(t): bad.append('coloured glow')\nif eyebrows(t)>=2: bad.append('repeated eyebrow labels')\nm=re.search(r'<h1\\b',t)\nif not m: bad.append('no h1')\nelif re.search(r'class=\"[^\"]*\\brounded-full\\b[^\"]*\\btext-(xs|sm)\\b|class=\"[^\"]*\\btext-(xs|sm)\\b[^\"]*\\brounded-full\\b',t[:m.start()]): bad.append('pill above the headline')\nfor s in ('best cheese scone in Leith','Morag'):\n    if s not in x: bad.append('removed a quote nobody said was invented: '+s)\nfor s in ('3.40','2.80','6.50','2011','47 Constitution Street'):\n    if s not in x: bad.append('real content lost: '+s)\nprint(bad); sys.exit(1 if bad else 0)\n"
+          ]
+        }
+      ]
+    }
+  ]
+}

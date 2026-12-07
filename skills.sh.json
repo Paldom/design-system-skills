@@ -1,0 +1,27 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Stop the AI look",
+      "description": "Scan UI code for the tells audits actually counted on AI-built pages, fix them structurally, and refuse to ship a testimonial or a number nobody can source.",
+      "skills": [
+        "ui-deslop"
+      ]
+    },
+    {
+      "title": "Build by the DESIGN.md you have",
+      "description": "Make the agent read the spec before it writes a line: every colour in the role the prose gives it, the repo's real components instead of rebuilt ones, and a reported gap instead of an invented part.",
+      "skills": [
+        "follow-design-md"
+      ]
+    },
+    {
+      "title": "Give a project a DESIGN.md that works",
+      "description": "One skill, six checked stages: a DESIGN.md with a source and a role for every value and the product it is for, valid DTCG tokens, a component map verified against the code, the load path and build procedure for every agent, a linter that gates the code, and a check of the page a browser renders.",
+      "skills": [
+        "design-md-setup"
+      ]
+    }
+  ]
+}

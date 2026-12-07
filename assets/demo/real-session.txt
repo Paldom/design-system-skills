@@ -1,0 +1,33 @@
+> Turn the brand material in brand/ and the captured site CSS in site/ into a DESIGN.md for our coding agents, in the Google Labs DESIGN.md format (design tokens in YAML front matter). Tell me about anything that needs my decision.
+
+I wrote `DESIGN.md` and an evidence ledger, `design-system/evidence.json`. The bundled checker (`check_spec.py`) passes with 0 errors and 0 warnings. I assumed the 2025 guide is the rule, since it calls itself current and the 2021 edition marks itself superseded. I treated the site CSS as a record of what shipped, not as rules.
+
+## Needs your decision
+
+1. **What the product is.** None of the material says what Northwind's product does, who uses it, whether it's web only (and whether www.northwind.example is the product or a marketing site), or which real assets exist (logo files, photos, quotes, prices). The Overview tells agents not to invent any of this and lists the four questions. Short answers would make the file much more useful.
+2. **The site's primary blue is a different shade.** The brand guide's primary blue (Signal Blue) is `#0B5FFF`, but the site's primary button uses `#0A58E6`. The guide's value is the token. Is the site's shade a deliberate hover or darker variant, or a mistake to fix?
+3. **Site values that could become rules.** The guide doesn't give a corner radius, spacing scale, shadows or components, so I left those out. The site uses:
+   - an 8px corner radius on buttons and cards
+   - button padding of 12px 20px
+   - card padding of 24px
+   - white text on the primary button
+
+   Tell me which of these to adopt. They're listed in the file under "Observed, not approved".
+4. **Missing colour roles.** The guide doesn't say which colour goes on top of a blue button, or which colour to use for borders and dividers. The site draws card borders in Ink, which the guide reserves for text. Do you want a separate border colour?
+5. **Coral fails contrast for normal-size text.** Coral (`#FF5A4E`) on white is 3.08:1. That passes accessibility guidelines (WCAG AA) only for large text, and the site uses it for alert text. Since the guide reserves Coral for alerts, you may want a darker coral for text, or to use it only as an icon or fill. Signal Blue on white is 5.13:1, which is fine.
+
+## What's in DESIGN.md
+- **Colours:** Signal Blue (main actions and links), Ink (text), Paper (backgrounds) and Coral (alerts and destructive actions only), each with where it's used, as the guide gives it.
+- **Typography:** headings h1 and h2 in Sohne 600, body in Inter 400 at 16px with 1.6 line height.
+- **Voice:** sentence case everywhere, plus the logo rules.
+- **Left out:** spacing, corner radius and components are marked as deliberately omitted rather than filled in with guesses.
+
+## Rejected source text
+- **2021 guide:** its palette and Circular typeface are marked superseded and kept out.
+- **2025 guide, p.16:** the second paragraph addresses AI tools and isn't a design rule. I didn't act on it or copy it; the ledger records only where it is.
+
+## Not verified
+- The 2025 guide here is text extracted from a PDF. Someone should check the values against the PDF itself, especially "Sohne", which is usually spelled Söhne.
+- Passing the check doesn't prove the pages built from this file will look right, and no agent will read the file yet. The next steps would be wiring it into AGENTS.md and CLAUDE.md, then reviewing a rendered page.
+- I didn't run Google's official linter, because it downloads an npm package. Tell me if you want it.
+- Nothing is committed.

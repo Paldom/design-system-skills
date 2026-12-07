@@ -1,0 +1,11 @@
+{
+  "name": "design-system-skills",
+  "description": "Agent skills for design-system work: stop generic AI-generated UI, make agents build by the project's DESIGN.md and its real components, and set a project up with a checked DESIGN.md, tokens, a component map, the agent load path, a lint gate and a check of the rendered page.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Paldom",
+    "url": "https://github.com/Paldom"
+  },
+  "homepage": "https://github.com/Paldom/design-system-skills",
+  "license": "MIT"
+}

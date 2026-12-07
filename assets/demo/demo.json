@@ -1,0 +1,33 @@
+{
+  "title": "design-md-setup: brand material to a DESIGN.md, with the open decisions",
+  "cols": 72,
+  "rows": 21,
+  "steps": [
+    {
+      "claude": "~/northwind-app"
+    },
+    {
+      "prompt": "turn brand/ into a DESIGN.md, tell me anything that needs my decision",
+      "mark": "ask"
+    },
+    {
+      "tool": "Skill(design-md-setup)"
+    },
+    {
+      "tool": "Bash(check_spec.py --design DESIGN.md)",
+      "out": [
+        "open for the owner (14):",
+        4,
+        "  **colors.primary [drift] #0B5FFF | #0A58E6**",
+        9,
+        "0 error(s), 0 warning(s); 14 token(s), 24 rule(s)"
+      ],
+      "secs": 1.2,
+      "mark": "check"
+    },
+    {
+      "say": "Needs your decision: the site's primary blue is a different shade.",
+      "mark": "answer"
+    }
+  ]
+}
