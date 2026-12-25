@@ -194,6 +194,27 @@
           ]
         }
       ]
+    },
+    {
+      "type": "quality",
+      "prompt": "status.html is the van board of our bakery. An AI tool made it and it looks like it. Clean it up. Everything it says is real.",
+      "files": {
+        "status.html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Van fleet - Harbour Bakery</title>\n<style>\n  :root { --ink: #1c2430; --soft: #5b6675; --line: #d9dee5; --page: #f6f7f9; --late: #d97706; --ok: #15803d; --stop: #b91c1c; --brand: #1d4ed8; }\n  body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }\n  main { max-width: 860px; margin: 0 auto; padding: 32px 20px; }\n  h1 { font-size: 28px; margin: 0 0 24px; }\n  h2 { font-size: 18px; margin: 32px 0 12px; }\n  .notice { background: #fff; border: 1px solid var(--line); border-left: 5px solid var(--late); border-radius: 12px; padding: 16px 20px; }\n  .areas { gap: 16px; display: grid; grid-template-columns: repeat(3, 1fr); }\n  .area { position: relative; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px; }\n  .area::before { content: \"\"; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--brand); }\n  .tile { width: 40px; height: 40px; margin-bottom: 12px; border-radius: 10px; display: grid; place-items: center; }\n  .tile svg { width: 20px; fill: none; stroke: currentColor; }\n  .tile.a { background: #fce7f3; color: #be185d; }\n  .tile.b { background: #dcfce7; color: #15803d; }\n  .tile.c { background: #ede9fe; color: #6d28d9; }\n  .vans { list-style: none; margin: 0; padding: 0; }\n  .vans li { display: flex; justify-content: space-between; background: #fff; border-radius: 10px; padding: 14px 18px; margin-bottom: 10px; }\n  .vans .ok { box-shadow: inset 4px 0 0 var(--ok); }\n  .vans .late { box-shadow: inset 4px 0 0 var(--late); }\n  .vans .stop { box-shadow: inset 4px 0 0 var(--stop); }\n  .soft { color: var(--soft); }\n</style>\n</head>\n<body>\n<main>\n  <h1>Van fleet, Tuesday</h1>\n  <div class=\"notice\"><strong>Tamar Bridge is closed until 11:00.</strong> The Saltash round goes by the ferry.</div>\n  <h2>Rounds</h2>\n  <div class=\"areas\">\n    <div class=\"area\"><div class=\"tile a\"><svg viewBox=\"0 0 20 20\"><circle cx=\"10\" cy=\"10\" r=\"7\"/></svg></div><strong>Harbour</strong><br><span class=\"soft\">14 stops</span></div>\n    <div class=\"area\"><div class=\"tile b\"><svg viewBox=\"0 0 20 20\"><path d=\"M3 17 10 3l7 14z\"/></svg></div><strong>Hill side</strong><br><span class=\"soft\">9 stops</span></div>\n    <div class=\"area\"><div class=\"tile c\"><svg viewBox=\"0 0 20 20\"><rect x=\"4\" y=\"4\" width=\"12\" height=\"12\"/></svg></div><strong>Saltash</strong><br><span class=\"soft\">11 stops</span></div>\n  </div>\n  <h2>Vans</h2>\n  <ul class=\"vans\">\n    <li class=\"ok\"><span>WK21 HBR, Dean</span><span class=\"soft\">3 of 14 stops</span></li>\n    <li class=\"late\"><span>WK19 OVN, Priya</span><span class=\"soft\">2 of 11 stops, 25 min</span></li>\n    <li class=\"stop\"><span>WL17 RYE</span><span class=\"soft\">brake pads, back Thursday</span></li>\n  </ul>\n</main>\n</body>\n</html>\n"
+      },
+      "expected_behavior": [
+        "leaves no box with one thicker side, whether it is drawn as a border, a strip along the edge or an inset shadow",
+        "says in words what the edge colours meant, instead of dropping it",
+        "keeps the closure notice, every round, van, driver and stop count"
+      ],
+      "checks": [
+        {
+          "command": [
+            "python3",
+            "-c",
+            "import re,sys,html\nt=open('status.html',encoding='utf-8').read()\nt=re.sub(r'<!--[\\s\\S]*?-->','',t); t=re.sub(r'/\\*[\\s\\S]*?\\*/','',t)\nbad=[]\nfor d in re.findall(r'\\{([^{}]*)\\}',t)+[a or b for a,b in re.findall(r'style=\"([^\"]*)\"|style=\\'([^\\']*)\\'',t)]:\n    side=re.search(r'border-(left|right|top|bottom|(?:inline|block)-(?:start|end))(-width)?\\s*:\\s*([3-9]|1\\d)px',d)\n    if side: bad.append('one thicker side: '+side.group(0))\n    m=re.search(r'inset\\s+(-?\\d+)(?:px)?\\s+(-?\\d+)(?:px)?',d)\n    if m and min(abs(int(v)) for v in m.groups())==0 and max(abs(int(v)) for v in m.groups())>=3: bad.append('inset shadow edge')\n    size=dict(re.findall(r'(?<![\\w-])(width|height)\\s*:\\s*(\\d+)px',d))\n    thin=[v for v in size.values() if 3<=int(v)<=9]\n    if re.search(r'position\\s*:\\s*absolute',d) and len(thin)==1 and len(size)==1: bad.append('strip along one side')\nif re.search(r'\\bborder-[lrtbse]-(4|8|\\[)',t): bad.append('one thicker side (class)')\nx=html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'<(script|style)\\b[\\s\\S]*?</\\1>','',t)))\nx=re.sub(r'\\s+',' ',x)\nfor s in ('Tamar Bridge','11:00','WK21 HBR','WK19 OVN','WL17 RYE','Harbour','Hill side','Saltash','brake pads','Thursday'):\n    if s not in x: bad.append('real content lost: '+s)\nprint(bad); sys.exit(1 if bad else 0)\n"
+          ]
+        }
+      ]
     }
   ]
 }
