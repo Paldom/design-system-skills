@@ -86,6 +86,18 @@
       "prompt": "convert our Tailwind theme colors to DTCG tokens"
     },
     {
+      "type": "should_not_trigger",
+      "prompt": "build me a portfolio site that doesn't look like every other AI template"
+    },
+    {
+      "type": "should_not_trigger",
+      "prompt": "make me a landing page that doesn't scream ChatGPT"
+    },
+    {
+      "type": "should_not_trigger",
+      "prompt": "create a CLAUDE.md rule that stops the agent from making AI-looking pages"
+    },
+    {
       "type": "quality",
       "prompt": "index.html is the homepage of my bike workshop. A customer told me it looks like an AI made it. Please fix that. The address, phone number, opening hours, services and prices are real. I have never collected a testimonial or any customer numbers. Keep it one static file.",
       "files": {
