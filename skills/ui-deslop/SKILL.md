@@ -1,6 +1,6 @@
 ---
 name: ui-deslop
-description: Scans existing UI code (HTML, JSX, Vue, Svelte, CSS) for what makes it look AI-generated - packed cards, one-sided borders, eyebrow labels, fake testimonials - and fixes it on request. Use when a page, dashboard or component looks AI-generated, vibe-coded, templated or generic. Not for creating new pages, however they should look, design rules, prose, brands, accessibility or design systems.
+description: Scans web UI (HTML, JSX, Vue, Svelte, CSS) for what makes it look AI-generated - packed cards, one-sided borders, eyebrow labels, fake testimonials - and fixes it. Use when an existing web page, dashboard or component looks AI-generated, vibe-coded, templated or generic. Not for creating new pages, however they should look, native apps, design rules, prose, brands, accessibility or design systems.
 license: MIT
 argument-hint: <files or directories to scan>
 ---
