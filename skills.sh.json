@@ -4,7 +4,7 @@
   "groupings": [
     {
       "title": "Stop the AI look",
-      "description": "Scan UI code for the tells audits actually counted on AI-built pages, fix them structurally, and refuse to ship a testimonial or a number nobody can source.",
+      "description": "Take the clutter out of a page that looks AI-built and keep its character: a scanner for the tells audits counted, a ranked list of what to look for on the rendered page, and no testimonial or number nobody can source.",
       "skills": [
         "ui-deslop"
       ]
