@@ -27,6 +27,11 @@ jobs:
           python3 scripts/test_run_evals.py
           python3 scripts/test_validate_skills.py
           python3 scripts/test_live_evals.py
+      # The README's pass counts equal the evidence records, and the demo is cut from a real run.
+      - name: Check the README visuals and pass counts
+        run: |
+          python3 scripts/render_visuals.py --self-test
+          python3 scripts/render_visuals.py --check
       - name: Install dev tooling
         run: pip install --quiet -r requirements-dev.txt
       # Same pinned ruff as .pre-commit-config.yaml and requirements-dev.txt, so a

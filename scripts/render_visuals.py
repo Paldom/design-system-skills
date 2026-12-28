@@ -233,6 +233,13 @@ def render() -> None:
         run("rsvg-convert", "-z", 2, svg, "-o", ROOT / PICTURE["readme"])  # twice the drawn size
         print(f"rendered {PICTURE['readme']}")
         run(sys.executable, draw, spec, "--canvas", "social", "--out", card)  # the same spec
+        # The card travels without the README around it, so it carries the project's name.
+        name = (
+            '<text x="84" y="68" font-family="Manrope, Inter, Helvetica, Arial, sans-serif"'
+            ' font-size="32" font-weight="700" fill="#232F3E">Design System Skills</text>\n</svg>'
+        )
+        body = card.read_text(encoding="utf-8").rstrip().removesuffix("</svg>")
+        card.write_text(body + name, encoding="utf-8")
         run("rsvg-convert", "-w", 1280, card, "-o", ROOT / PICTURE["social"])
         print(f"rendered {PICTURE['social']}")
 

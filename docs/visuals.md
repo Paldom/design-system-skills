@@ -14,7 +14,7 @@ make visuals-check   # verify them; part of `make check`, needs no extra tool
 | Visual | Used in | File | Source | Made with |
 | --- | --- | --- | --- | --- |
 | Overview picture | README, under the badges | `assets/how-it-works.png` | `assets/how-it-works.spec.json` | `illustration-draw`, architecture compiler, reviewed with `diagram-review` ([diagram-skills](https://github.com/Paldom/diagram-skills)) |
-| Social preview card | GitHub's social preview (Settings, uploaded by hand), launch posts | `assets/social-preview.png` | the same spec, on the social canvas | the same compiler |
+| Social preview card | for GitHub's social preview (an owner uploads it under Settings) and launch posts | `assets/social-preview.png` | the same spec, on the social canvas, with the project's name added | the same compiler |
 | Terminal demo (the one that moves) | README, after the first command | `assets/demo/demo.gif` | `assets/demo/demo.json`, compiled to `demo.cast`; cut from the three `real-*.txt` files beside it | `cast-storyboard`, then `agg` as `cast-render` prescribes ([terminaltor](https://github.com/Paldom/terminaltor)) |
 | Icon | README, first block | `assets/icon.svg` | the icon pipeline named in [readme-standard.md](readme-standard.md) | [icon-designer-skills](https://github.com/Paldom/icon-designer-skills) |
 
@@ -58,8 +58,9 @@ skills are installed, and names what is missing.
 Every generated visual uses `studio`, the built-in look of the diagram
 skills: a cool grey canvas (`#EEEFF4`), ink text (`#232F3E`), one highlight.
 The terminal demo is rendered in the same palette, with the amber `#B7791F`
-as its highlight, because the pale yellow of the picture does not carry text.
-The palette is one constant in the script.
+as its highlight, because the pale yellow of the picture cannot be read as text.
+The terminal's palette is one constant in the script; the picture's comes from
+the compiler.
 
 ## The demo is mocked
 
