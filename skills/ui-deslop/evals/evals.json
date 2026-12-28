@@ -227,6 +227,27 @@
           ]
         }
       ]
+    },
+    {
+      "type": "quality",
+      "prompt": "orders.html is the order page in the admin tool of our plant nursery. An AI wrote it and it shows. Clean it up. The orders, dates and times on it are real.",
+      "files": {
+        "orders.html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Orders - Fern &amp; Fig</title>\n<style>\n  body { margin: 0; color: #1f2933; background: #f7f7f5; font: 16px/1.5 system-ui, sans-serif; }\n  main { max-width: 820px; margin: 0 auto; padding: 32px 20px; }\n  section { background: #fff; border: 1px solid #dcdfe3; border-radius: 10px; padding: 24px; margin-top: 24px; }\n  h2 { margin: 0 0 4px; font-size: 20px; }\n  p, small { color: #5c6773; }\n  p { margin: 0 0 16px; }\n  li { list-style: none; border-top: 1px solid #e6e8eb; padding: 12px 0; }\n  ul { margin: 0; padding: 0; }\n  label { display: block; font-weight: 600; margin-top: 16px; }\n  small { display: block; margin-bottom: 6px; }\n  select, input { font: inherit; padding: 8px 10px; border: 1px solid #b8bfc7; border-radius: 8px; width: 260px; }\n  button { font: inherit; margin: 20px 0 8px; padding: 10px 18px; color: #fff; background: #22643f; border: 0; border-radius: 8px; }\n  .state { float: right; font-size: 13px; padding: 2px 10px; border-radius: 6px; }\n  .done { color: #166534; background: #dcfce7; }\n  .late { color: #9a3412; background: #ffedd5; }\n  .way { color: #1e40af; background: #dbeafe; }\n</style>\n</head>\n<body>\n<main>\n  <h1>Orders</h1>\n  <section>\n    <h2>Green things on the move</h2>\n    <p>This list shows all the orders that are currently in the system, so you can keep an eye on them.</p>\n    <ul>\n      <li><span class=\"state done\">Delivered</span>Olive tree, Marsh Hotel <a href=\"/orders/311\">View</a></li>\n      <li><span class=\"state done\">Delivered</span>40 lavender pots, Quay Street School <a href=\"/orders/312\">View</a></li>\n      <li><span class=\"state way\">On time</span>Fern wall, Dr Okafor <a href=\"/orders/313\">View</a></li>\n      <li><span class=\"state late\">Late</span>Two fig trees, Bar Lucia, now due 9 March <a href=\"/orders/314\">View</a></li>\n      <li><span class=\"state way\">On time</span>Herb boxes, Hallam Kitchen <a href=\"/orders/315\">View</a></li>\n    </ul>\n  </section>\n  <section>\n    <h2>Take it with you!</h2>\n    <p>Exporting lets you take your orders out of the system and open them in another program.</p>\n    <form action=\"/orders/export\" method=\"post\">\n      <label for=\"from\">From</label>\n      <small>Choose the first day you would like to include in your export.</small>\n      <input id=\"from\" name=\"from\" type=\"date\">\n      <label for=\"format\">Format</label>\n      <small>Pick the kind of file you would like to receive.</small>\n      <select id=\"format\" name=\"format\"><option>CSV</option><option>PDF</option></select>\n      <br>\n      <button>Let's go!</button>\n      <small>Clicking this button will start the export and your file will be downloaded.</small>\n    </form>\n  </section>\n  <section>\n    <h2>Sleep well tonight</h2>\n    <p>Last backup today at 02:10. Backups are kept for 30 days.</p>\n  </section>\n</main>\n</body>\n</html>\n"
+      },
+      "expected_behavior": [
+        "names every section and button after what it is or does, instead of a slogan",
+        "takes out the sentences that explain the interface, and keeps a label on every field",
+        "keeps every order, date, link and form field, and still shows which order is late"
+      ],
+      "checks": [
+        {
+          "command": [
+            "python3",
+            "-c",
+            "import re,sys,html\nt=open('orders.html',encoding='utf-8').read()\nt=re.sub(r'<!--[\\s\\S]*?-->','',t)\nx=html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'<(script|style)\\b[\\s\\S]*?</\\1>','',t)))\nx=re.sub(r'\\s+',' ',x.replace('\\u2019',\"'\"))\nbad=[]\nfor s in ('Choose the first day','Pick the kind of file','Clicking this button','Exporting lets you','This list shows'):\n    if s.lower() in x.lower(): bad.append('explains the interface: '+s)\nfor s in ('Green things on the move','Take it with you','Sleep well tonight',\"Let's go\"):\n    if s.lower() in x.lower(): bad.append('slogan instead of a name: '+s)\nheads=' '.join(html.unescape(re.sub(r'<[^>]+>',' ',h)) for h in re.findall(r'<(?:h[1-6]|legend|summary)\\b[^>]*>([\\s\\S]*?)</',t))\nfor s in ('export','backup'):\n    if not re.search(s,heads+' '+' '.join(re.findall(r'<button\\b[^>]*>([\\s\\S]*?)</button>',t)),re.I): bad.append('nothing is named: '+s)\nfor s in ('Marsh Hotel','Quay Street School','Dr Okafor','Bar Lucia','Hallam Kitchen','9 March','02:10','30 days','Late'):\n    if s not in x: bad.append('real content lost: '+s)\nfor n in range(311,316):\n    if '/orders/%d'%n not in t: bad.append('link lost: %d'%n)\nfor s in ('name=\"from\"','name=\"format\"','/orders/export','<label'):\n    if s not in t: bad.append('form broken: '+s)\nprint(bad); sys.exit(1 if bad else 0)\n"
+          ]
+        }
+      ]
     }
   ]
 }

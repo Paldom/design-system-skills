@@ -3,10 +3,12 @@
 The maintainer judged 122 pairs of the same screen, without and with one rule, and
 rated how much each rule helps (December 2026). These ratings are one person's
 eye, **not a measurement**; the measured rates are in `tells.md`. The rules
-rated highest are in SKILL.md. A rule of the project always wins over any of them.
+rated highest are points 1 to 10 in SKILL.md; points 11 to 14 come from other
+designers and were not rated. A rule of the project always wins over any of them.
 
 **Contents:** [Relevant](#relevant-fix-in-the-parts-you-touch-report-the-rest) ·
 [Minor](#minor-mention-fix-only-when-it-adds-to-the-clutter) ·
+[From other designers](#from-other-designers-not-rated) ·
 [Judged and left out](#judged-and-left-out)
 
 ## Relevant: fix in the parts you touch, report the rest
@@ -51,6 +53,30 @@ rated highest are in SKILL.md. A rule of the project always wins over any of the
 - Emoji where the project has an icon set. Icons and emoji are both welcome.
 - Common, not bad, never changed unasked: a headline in two colours, 01/02/03 on features, "Welcome back" as a title, capsule tabs, an arrow button on a linked card.
 - A pulsing dot on something that does not change; "View all" with nothing more to see; things that jump on hover; whole sentences in bold.
+
+## From other designers: not rated
+
+Points 11 to 14 and this section condense three public lists of December 2026: Grant Evans, who
+had the corrections in more than 4,000 of their own coding sessions counted; Gokhan Egri's ten-point
+video; and the rules of `unslop-anything`, which start from what app reviews complain about (links in
+`tells.md`). Fix these in the parts you touch, report the rest.
+
+- Data nobody acts on goes: record counts, "booked 3 days ago" on every row, a share bar beside a number.
+- A long list starts with its summary and stops at a sensible length with "Show more".
+- A section that does not apply is hidden. An empty one says what will appear here and how to add the first.
+- The thing the screen is for is visible without scrolling on a 14-inch laptop. Text uses the free width before it is cut.
+- An error says what happened and what to do next, never just that something went wrong.
+- The open tab and the filters live in the address, so a view can be shared and survives a reload.
+- Selection never changes the font weight: the text around it moves.
+- Everything is readable at rest; no text waits for a script or a scroll to appear.
+- No promotion, rating request or AI helper stands between a person and what they came for.
+- Spacing and corners come from a few steps, not from 7, 11 and 13 px picked by eye.
+- Integrations show their logo, if the project has the file.
+- A "New" badge with no end date, "No credit card needed" under every button, a slogan of one-word sentences, numbers that count up from zero: mention them.
+- The same fix goes to the sister pages, with the component the project already has.
+
+Some of these lists also ban glow, every gradient, sparkle and decorative icons, tiles with numbers and
+monospace. The maintainer rated those as no fault, so they stay in the next section.
 
 ## Judged and left out
 

@@ -98,4 +98,8 @@ builder (The Same Page).
 - The Same Page (archived Show HN pages, 2016 to 2026): https://sloppatterns.com/research/the-same-page
 - Audit of 687 React and Tailwind files and its false-positive traps: https://dev.to/princejain756/auditing-687-react-tailwind-files-for-vibecoded-ui-tells-and-catching-two-false-positive-traps-4jj7
 - Anthropic `frontend-design` skill (default clusters; the brief outranks generic advice): https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md
+- Grant Evans, corrections counted in their own coding sessions (22 December 2026): https://x.com/gwevans6/status/2135441238375489556, and the skill made from them (MIT): https://github.com/gwevans/skills
+- Gokhan Egri, ten points in one minute (24 December 2026): https://x.com/gkurttech/status/2136014514784989589
+- Addy Osmani's summary of both: https://www.linkedin.com/feed/update/urn:li:activity:7542335907731922944/
+- `unslop-anything` (MIT), rules and a study of app reviews: https://github.com/erkamyaman/unslop-anything
 - DESIGN.md format specification (typography example): https://github.com/google-labs-code/design.md/blob/main/docs/spec.md
